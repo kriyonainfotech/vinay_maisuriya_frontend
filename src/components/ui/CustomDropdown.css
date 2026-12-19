@@ -1,0 +1,152 @@
+@import './PickerControls.css';
+
+.dropdown-trigger.is-disabled {
+  background: var(--color-bg-subtle);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.dropdown-trigger-content {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+
+.dropdown-leading-icon { flex-shrink: 0; }
+
+.dropdown-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdown-value.is-placeholder {
+  color: var(--picker-muted);
+  font-weight: 400;
+}
+
+.dropdown-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dropdown-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.dropdown-clear-btn:hover {
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
+}
+
+.dropdown-popover { padding: 6px; }
+
+.dropdown-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--picker-soft);
+}
+
+.dropdown-search-icon {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.dropdown-search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.dropdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 248px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dropdown-option {
+  width: 100%;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.dropdown-option:hover,
+.dropdown-option.is-highlighted {
+  background: var(--picker-soft);
+}
+
+.dropdown-option.is-selected {
+  background: var(--picker-selected);
+}
+
+.dropdown-option.is-selected.is-highlighted { box-shadow: inset 2px 0 var(--picker-accent); }
+
+.dropdown-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dropdown-option-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.dropdown-option.is-selected .dropdown-option-label {
+  color: var(--picker-accent);
+  font-weight: 600;
+}
+
+.dropdown-option-desc {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.dropdown-check {
+  color: var(--picker-accent);
+  flex-shrink: 0;
+}
+
+.dropdown-empty {
+  padding: 14px 10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}

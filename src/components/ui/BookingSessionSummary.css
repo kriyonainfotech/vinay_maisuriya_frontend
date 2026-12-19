@@ -1,0 +1,87 @@
+.booking-session-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 28%);
+  align-items: stretch;
+  border: 1px solid var(--editorial-line);
+  border-radius: var(--radius-md);
+  background: var(--editorial-cool);
+  color: var(--editorial-ink);
+}
+
+.booking-session-summary:not(:has(.booking-session-price)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.booking-session-summary > :first-child,
+.booking-session-price {
+  padding: clamp(14px, 2.4vw, 22px);
+}
+
+.booking-session-summary > .eh-text-button {
+  justify-self: start;
+  text-align: start;
+}
+
+.booking-session-summary .course-session-heading,
+.booking-session-price dt {
+  color: var(--editorial-muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.booking-session-summary .course-session-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 18px;
+  margin-top: 6px;
+}
+
+.booking-session-summary .course-session-date,
+.booking-session-price dd {
+  font: 600 clamp(1.6rem, 3vw, 2.1rem)/1.1 var(--font-editorial);
+}
+
+.booking-session-summary .course-session-date {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.booking-session-summary .course-session-time {
+  color: var(--editorial-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.booking-session-summary .course-session-seats {
+  padding: 4px 8px;
+  border-radius: var(--radius-full);
+  background: var(--editorial-ice);
+  color: var(--editorial-blue);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.booking-session-price {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  margin: 0;
+  border-inline-start: 1px solid var(--editorial-line);
+}
+
+.booking-session-price dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .booking-session-summary { grid-template-columns: minmax(0, 1fr); }
+
+  .booking-session-price {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    border-inline-start: 0;
+    border-top: 1px solid var(--editorial-line);
+  }
+}

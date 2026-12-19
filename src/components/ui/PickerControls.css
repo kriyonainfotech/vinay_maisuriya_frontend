@@ -1,0 +1,64 @@
+:is(.custom-dropdown, .custom-datepicker, .custom-timepicker) {
+  --picker-accent: var(--site-accent, var(--editorial-blue));
+  --picker-accent-hover: var(--editorial-blue-hover);
+  --picker-ink: var(--site-ink, var(--editorial-ink));
+  --picker-muted: var(--editorial-muted);
+  --picker-surface: var(--editorial-paper);
+  --picker-soft: var(--editorial-cool);
+  --picker-selected: var(--editorial-ice);
+  --picker-line: var(--editorial-line);
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  font-family: var(--editorial-sans);
+}
+
+:is(.dropdown-trigger, .datepicker-trigger, .timepicker-trigger) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid var(--picker-line);
+  border-radius: var(--radius-sm);
+  background: var(--picker-surface);
+  color: var(--picker-ink);
+  cursor: pointer;
+  text-align: start;
+  transition: border-color var(--duration-fast), background-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+:is(.dropdown-trigger, .datepicker-trigger, .timepicker-trigger):hover:not(:disabled) {
+  background: var(--picker-soft);
+  border-color: var(--editorial-sky);
+}
+
+:is(.custom-dropdown, .custom-datepicker, .custom-timepicker).is-open > button,
+:is(.dropdown-trigger, .datepicker-trigger, .timepicker-trigger):focus-visible {
+  border-color: var(--picker-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--picker-accent) 17%, transparent);
+}
+
+:is(.dropdown-trigger, .datepicker-trigger, .timepicker-trigger).has-error { border-color: var(--color-danger); }
+
+:is(.dropdown-popover, .datepicker-popover, .timepicker-popover) {
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-start: 0;
+  z-index: var(--z-modal-popover);
+  background: var(--picker-surface);
+  border: 1px solid var(--picker-line);
+  border-radius: var(--radius-md);
+  color: var(--picker-ink);
+  box-shadow: 0 14px 34px -16px color-mix(in srgb, var(--editorial-blue) 50%, transparent);
+  transform-origin: top center;
+  animation: popIn var(--duration-fast) var(--ease-smooth);
+}
+
+:is(.dropdown-popover, .timepicker-popover) { inset-inline-end: 0; }
+:is(.dropdown-leading-icon, .datepicker-icon, .timepicker-icon) { color: var(--picker-accent); }
+:is(.dropdown-value, .datepicker-value, .timepicker-value).is-placeholder { color: var(--picker-muted); }
+.picker-chevron { flex: none; color: var(--picker-accent); transition: transform var(--duration-fast); }
+.is-open .picker-chevron { transform: rotate(180deg); }

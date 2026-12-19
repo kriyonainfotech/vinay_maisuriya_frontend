@@ -1,0 +1,51 @@
+.vm-card-slider-track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--slider-columns) - 1) * var(--slider-gap)) / var(--slider-columns));
+  gap: var(--slider-gap);
+  padding: 6px 2px 8px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  scrollbar-width: none;
+}
+
+.vm-card-slider-track::-webkit-scrollbar {
+  display: none;
+}
+
+.vm-card-slider-track:focus-visible {
+  outline: 2px solid var(--color-gold-hover);
+  outline-offset: 4px;
+}
+
+.vm-card-slider {
+  position: relative;
+}
+
+.vm-card-slider-controls {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vm-card-slider-controls:focus-within,
+.vm-card-slider:hover .vm-card-slider-controls {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.vm-card-slider-controls .btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}

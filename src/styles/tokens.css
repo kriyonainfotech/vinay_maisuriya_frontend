@@ -1,0 +1,100 @@
+:root {
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --editorial-sans: 'Plus Jakarta Sans', sans-serif;
+  --editorial-mono: 'JetBrains Mono', monospace;
+  --editorial-blue: #1f4152;
+  --editorial-blue-hover: #16313e;
+  --editorial-sky: #4b7490;
+  --editorial-sky-light: #84a8c1;
+  --editorial-ice: #e4edf4;
+  --editorial-paper: #fff;
+  --editorial-cool: #f3f5f9;
+  --editorial-strip: #e9edf2;
+  --editorial-ink: #1d262d;
+  --editorial-muted: #52606b;
+  --editorial-line: #d6dee6;
+  --editorial-green: #2e5b4f;
+
+  /* Male Executive Editorial Palette */
+  --color-obsidian: #0c111b;
+  --color-obsidian-soft: #141b29;
+  --color-obsidian-card: #182133;
+  --color-gold: #c9973e;
+  --color-gold-hover: #b4822a;
+  --color-gold-soft: rgba(201, 151, 62, 0.14);
+  --color-gold-ring: rgba(201, 151, 62, 0.25);
+
+  --color-bg: #f6f7f9;
+  --color-bg-subtle: #edf0f5;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-border: #e2e6ee;
+  --color-border-strong: #cbd2df;
+
+  --color-text: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+
+  /* Primary Accent mapped to Deep Slate & Gold */
+  --color-primary: #141b29;
+  --color-primary-hover: #0c111b;
+  --color-primary-soft: rgba(201, 151, 62, 0.14);
+  --color-primary-ring: rgba(201, 151, 62, 0.28);
+
+  /* Semantic Colors */
+  --color-success: #059669;
+  --color-success-soft: #ecfdf5;
+  --color-warning: #d97706;
+  --color-warning-soft: #fffbeb;
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+  --color-danger-soft: #fef2f2;
+  --color-info: #0284c7;
+  --color-info-soft: #f0f9ff;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Premium gradients (additive — existing flat colours untouched) */
+  --gradient-gold: linear-gradient(135deg, #e3b45e 0%, var(--color-gold) 48%, var(--color-gold-hover) 100%);
+  --gradient-obsidian: linear-gradient(150deg, var(--color-obsidian-card) 0%, var(--color-obsidian) 58%, #070b12 100%);
+  --gradient-hero-glow:
+    radial-gradient(circle at 88% 12%, rgba(201, 151, 62, 0.16) 0%, transparent 46%),
+    radial-gradient(circle at 6% 88%, rgba(20, 27, 41, 0.08) 0%, transparent 42%),
+    linear-gradient(135deg, #ffffff 0%, var(--color-bg) 58%, #f5efe2 100%);
+  --gradient-gold-line: linear-gradient(90deg, transparent, rgba(201, 151, 62, 0.55), transparent);
+
+  /* Shadows — layered, softer & more realistic */
+  --shadow-xs: 0 1px 2px rgba(12, 17, 27, 0.05), 0 1px 3px rgba(12, 17, 27, 0.04);
+  --shadow-sm: 0 2px 6px -2px rgba(12, 17, 27, 0.08), 0 8px 20px -8px rgba(12, 17, 27, 0.1);
+  --shadow-md: 0 4px 10px -4px rgba(12, 17, 27, 0.08), 0 18px 36px -12px rgba(12, 17, 27, 0.16);
+  --shadow-popup: 0 8px 16px -6px rgba(12, 17, 27, 0.12), 0 24px 48px -12px rgba(12, 17, 27, 0.22);
+  --shadow-modal: 0 12px 24px -8px rgba(12, 17, 27, 0.18), 0 36px 72px -16px rgba(12, 17, 27, 0.36);
+  --shadow-gold: 0 8px 24px -8px rgba(201, 151, 62, 0.55);
+
+  /* Motion */
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 160ms;
+  --duration-normal: 250ms;
+  --duration-slow: 340ms;
+
+  /* Spacing rhythm */
+  --space-section: clamp(64px, 8vw, 96px);
+
+  /* Focus ring (keyboard accessibility) */
+  --focus-ring: 0 0 0 3px var(--color-surface), 0 0 0 6px var(--color-gold);
+
+  /* Z-index Scale */
+  --z-sticky: 35;
+  --z-popover: 70;
+  --z-modal: 110;
+  --z-modal-popover: 140;
+  --z-toast: 180;
+}

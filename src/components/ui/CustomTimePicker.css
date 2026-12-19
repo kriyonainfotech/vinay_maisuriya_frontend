@@ -1,0 +1,278 @@
+@import './PickerControls.css';
+
+.timepicker-trigger-content {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.timepicker-icon { flex-shrink: 0; }
+.timepicker-trigger-actions { display: inline-flex; flex: none; align-items: center; gap: 8px; }
+
+.custom-timepicker.is-open .timepicker-trigger {
+  border-color: var(--picker-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--picker-accent) 17%, transparent);
+}
+
+.timepicker-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.timepicker-value.is-placeholder {
+  color: var(--picker-muted);
+  font-weight: 400;
+}
+
+.timepicker-meta-pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--editorial-green);
+  background: var(--picker-selected);
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.timepicker-popover {
+  inset-inline-start: auto;
+  width: max(100%, 286px);
+  max-width: calc(100vw - 42px);
+  padding: 12px;
+}
+
+.custom-timepicker--inline { display: contents; }
+
+.custom-timepicker--inline .timepicker-popover {
+  position: static;
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: none;
+  padding: clamp(12px, 2.5vw, 18px);
+  box-shadow: none;
+  animation: none;
+  scroll-margin-block: 12px;
+}
+
+.custom-timepicker--inline .timepicker-tabs { max-width: 320px; }
+
+.custom-timepicker--inline .timepicker-slots-grid {
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 8px;
+  max-height: none;
+  overflow: visible;
+}
+
+.custom-timepicker--inline .timepicker-custom-panel { max-width: 320px; margin-inline: auto; }
+
+.timepicker-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: var(--picker-selected);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
+.timepicker-tab {
+  border: none;
+  background: transparent;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+}
+
+.timepicker-tab.is-active {
+  background: var(--color-surface);
+  color: var(--picker-accent);
+  box-shadow: var(--shadow-xs);
+}
+
+.timepicker-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 224px;
+  overflow-y: auto;
+}
+
+@media (max-width: 420px) {
+  .timepicker-slots-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.timepicker-slot-btn {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: var(--radius-full);
+  min-height: 44px;
+  padding: 4px 3px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: all var(--duration-fast) ease;
+}
+
+.timepicker-slot-btn:hover:not(:disabled) {
+  border-color: var(--editorial-sky);
+  background: var(--picker-selected);
+  color: var(--picker-accent);
+}
+
+.timepicker-slot-btn.is-selected,
+.timepicker-slot-btn.is-selected:hover:not(:disabled) {
+  background: var(--picker-accent);
+  border-color: var(--picker-accent);
+  color: var(--picker-surface);
+  font-weight: 700;
+}
+
+.timepicker-slot-btn.is-booked {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.slot-time { white-space: nowrap; }
+.timepicker-slot-btn.is-booked .slot-time { text-decoration: line-through; }
+
+.slot-booked-tag {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
+.timepicker-custom-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timepicker-dial-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.timepicker-dial-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.dial-step-btn {
+  width: 42px;
+  height: 28px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-subtle);
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease;
+}
+
+.dial-step-btn:hover {
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+.dial-value {
+  font-family: var(--editorial-mono);
+  font-size: 22px;
+  font-weight: 700;
+  min-width: 42px;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.dial-value-input {
+  width: 48px;
+  padding: 0;
+  border: 1px solid var(--picker-line);
+  border-radius: var(--radius-sm);
+  background: var(--picker-surface);
+}
+
+.dial-colon {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.timepicker-period-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-left: 6px;
+}
+
+.period-btn {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+}
+
+.period-btn.is-active {
+  background: var(--picker-accent);
+  border-color: var(--picker-accent);
+  color: var(--picker-surface);
+}
+
+.timepicker-booked-warning {
+  font-size: 12px;
+  color: var(--color-danger);
+  text-align: center;
+}
+
+.timepicker-apply-btn {
+  width: 100%;
+  border: none;
+  background: var(--picker-accent);
+  color: var(--picker-surface);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-fast) var(--ease-smooth), filter var(--duration-fast) ease;
+}
+
+.timepicker-apply-btn:hover:not(:disabled) { background: var(--picker-accent-hover); }
+
+.timepicker-apply-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
