@@ -9,6 +9,7 @@ import {
   Info,
   LogOut,
   Menu,
+  Palette,
   PlayCircle,
   RotateCcw,
   Save,
@@ -152,10 +153,10 @@ const ADMIN_TABS = [
   {
     id: 'site-settings',
     group: 'Pages & Settings',
-    label: 'Layout, Theme & SEO',
-    icon: Settings,
+    label: 'Color Palette',
+    icon: Palette,
     where: 'Public website',
-    description: 'Show or hide sections, reorder homepage sections, set colors/fonts, SEO metadata, and custom pages.',
+    description: 'Choose a ready-made color palette, customize individual colors, or reset to the default theme.',
     previewHref: '/',
     keys: ['siteSettings'],
   },
@@ -517,7 +518,7 @@ export function SuperAdminPage() {
 
   return (
     <AdminConfirmProvider>
-    <div className="admin-shell" style={getSiteTheme(siteContent?.siteSettings)}>
+    <div className="admin-shell" style={getSiteTheme(draft?.siteSettings || siteContent?.siteSettings)}>
       <aside className="admin-sidebar">{renderSidebarContent()}</aside>
 
       {mobileNavOpen && (
@@ -660,7 +661,6 @@ export function SuperAdminPage() {
                   draft={draft}
                   updateSection={updateSection}
                   sectionControls={sectionControls}
-                  onOpenSettings={() => openSection('site-settings', 'admin-page-visibility')}
                 />
               )}
               {activeTab === 'about' && (
@@ -677,7 +677,7 @@ export function SuperAdminPage() {
               )}
               {activeTab === 'programs' && (
                 <ProgramsManager draft={draft} publishedPrograms={siteContent.programs || []} updateSection={updateSection}
-                  sectionControls={sectionControls} onOpenSpotlightSettings={() => openSection('site-settings', 'admin-featured-copy')} />
+                  sectionControls={sectionControls} />
               )}
               {activeTab === 'testimonials' && (
                 <TestimonialsManager draft={draft} updateSection={updateSection} sectionControls={sectionControls} />

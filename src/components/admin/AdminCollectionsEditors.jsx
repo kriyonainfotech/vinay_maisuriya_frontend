@@ -110,7 +110,7 @@ function ProgramPairList({ label, entryLabel, items, firstField, secondField, on
   );
 }
 
-export function ProgramsManager({ draft, publishedPrograms, updateSection, sectionControls, onOpenSpotlightSettings }) {
+export function ProgramsManager({ draft, publishedPrograms, updateSection, sectionControls }) {
   const confirmDelete = useAdminConfirm();
   const { programsSection = {}, programs = [] } = draft;
   const [editing, setEditing] = useState(null);
@@ -272,7 +272,6 @@ export function ProgramsManager({ draft, publishedPrograms, updateSection, secti
             onChange={(id) => editFeaturedPrograms([...featuredIds, id])}
           />
           <p className="admin-field-help">Select an existing entry, then click Save &amp; Publish to show it in the homepage spotlight.</p>
-          <Button type="button" variant="secondary" size="sm" onClick={onOpenSpotlightSettings}>Edit Spotlight Copy and Cover</Button>
         </div>
         <details className="admin-subblock">
           <summary><strong>Services section text</strong></summary>

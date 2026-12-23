@@ -327,7 +327,7 @@ export function BrandingAndFooterEditor({ draft, updateSection, sectionControls 
   );
 }
 
-export function HeroEditor({ draft, updateSection, sectionControls, onOpenSettings }) {
+export function HeroEditor({ draft, updateSection, sectionControls }) {
   const confirmDelete = useAdminConfirm();
   const content = enrichHomeContent(draft);
   const { hero, siteSettings } = content;
@@ -392,7 +392,6 @@ export function HeroEditor({ draft, updateSection, sectionControls, onOpenSettin
               onChange={(backgroundVideo) => editHero({ backgroundVideo })}
             />
           )}
-          <Button type="button" size="sm" variant="secondary" className="admin-hero-related-button" onClick={onOpenSettings}>Edit Hero Visibility</Button>
         </div>
 
         <div className="admin-subblock">

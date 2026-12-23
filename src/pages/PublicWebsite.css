@@ -148,6 +148,10 @@ html:has(.vm-site) {
   color: #ffffff;
 }
 
+.vm-page-loader h2 {
+  color: #ffffff;
+}
+
 .vm-spinner {
   width: 36px;
   height: 36px;

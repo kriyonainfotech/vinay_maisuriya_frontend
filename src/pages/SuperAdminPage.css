@@ -4,7 +4,10 @@
 
 :is(.admin-shell, .admin-login-screen) {
   --admin-accent: var(--site-accent, var(--editorial-blue));
-  --admin-nav-muted: var(--editorial-ice);
+  --admin-accent-soft: var(--site-hero-blue, var(--editorial-sky));
+  --admin-ice: var(--site-surface, var(--editorial-ice));
+  --admin-on-accent: var(--site-on-accent, var(--editorial-paper));
+  --admin-nav-muted: color-mix(in srgb, var(--admin-on-accent) 88%, var(--admin-ice));
   --color-bg: var(--editorial-cool);
   --color-bg-subtle: var(--editorial-strip);
   --color-surface: var(--editorial-paper);
@@ -13,7 +16,7 @@
   --color-text-secondary: var(--editorial-muted);
   --color-text-muted: var(--editorial-muted);
   --color-primary: var(--admin-accent);
-  --color-primary-hover: var(--editorial-blue-hover);
+  --color-primary-hover: var(--site-accent-hover, var(--editorial-blue-hover));
   --focus-ring: 0 0 0 2px var(--editorial-paper), 0 0 0 4px var(--editorial-sky);
   color: var(--color-text);
   font-family: var(--editorial-sans);
@@ -50,7 +53,7 @@
   height: 48px;
   border-radius: 14px;
   background: var(--admin-accent);
-  color: var(--editorial-paper);
+  color: var(--admin-on-accent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -153,10 +156,10 @@
 
 .admin-sidebar {
   background: linear-gradient(165deg,
-    color-mix(in srgb, var(--admin-accent) 70%, var(--editorial-sky)),
+    color-mix(in srgb, var(--admin-accent) 70%, var(--admin-accent-soft)),
     var(--admin-accent) 54%);
-  color: var(--editorial-paper);
-  border-right: 1px solid color-mix(in srgb, var(--editorial-ice) 18%, transparent);
+  color: var(--admin-on-accent);
+  border-right: 1px solid color-mix(in srgb, var(--admin-ice) 18%, transparent);
   padding: 22px 16px;
   display: flex;
   flex-direction: column;
@@ -216,7 +219,7 @@
 }
 
 .admin-sidebar-brand h2 {
-  color: var(--editorial-paper);
+  color: var(--admin-on-accent);
   font: 500 1.125rem/1.15 var(--font-editorial);
   letter-spacing: .015em;
 }
@@ -230,8 +233,8 @@
 
 .admin-sidebar-brand .vm-monogram {
   background: transparent;
-  border: 1px solid color-mix(in srgb, var(--editorial-paper) 55%, transparent);
-  color: var(--editorial-paper);
+  border: 1px solid color-mix(in srgb, var(--admin-on-accent) 55%, transparent);
+  color: var(--admin-on-accent);
   box-shadow: none;
   font-family: var(--font-editorial);
 }
@@ -268,12 +271,12 @@
 
 .admin-nav-btn:hover {
   background: rgba(255, 255, 255, 0.08);
-  color: var(--editorial-paper);
+  color: var(--admin-on-accent);
 }
 
 .admin-nav-btn.is-active {
-  background: var(--editorial-ice);
-  color: var(--editorial-blue);
+  background: var(--admin-ice);
+  color: var(--admin-accent);
   font-weight: 700;
   box-shadow: none;
 }
@@ -296,7 +299,7 @@
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  background: linear-gradient(110deg, var(--editorial-paper) 45%, var(--editorial-ice));
+  background: linear-gradient(110deg, var(--editorial-paper) 45%, var(--admin-ice));
   backdrop-filter: blur(16px) saturate(1.3);
   -webkit-backdrop-filter: blur(16px) saturate(1.3);
   border-bottom: 1px solid var(--color-border);
@@ -1080,7 +1083,7 @@
   place-items: center;
   border-radius: var(--radius-md);
   background: var(--admin-accent);
-  color: var(--editorial-paper);
+  color: var(--admin-on-accent);
 }
 
 .inquiries-panel .submissions-panel-header p {
@@ -1345,12 +1348,12 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--editorial-sky-light);
+  background: var(--admin-accent-soft);
   flex-shrink: 0;
 }
 
 .admin-nav-btn.is-active .admin-nav-dot {
-  background: var(--editorial-sky);
+  background: var(--admin-accent-soft);
 }
 
 .admin-context-banner {
@@ -1362,7 +1365,7 @@
   padding: 15px 20px;
   margin-bottom: 18px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(110deg, var(--color-surface) 48%, var(--editorial-ice));
+  background: linear-gradient(110deg, var(--color-surface) 48%, var(--admin-ice));
   border: 1px solid var(--color-border);
 }
 
@@ -1405,7 +1408,7 @@
   margin-bottom: 18px;
   border-radius: var(--radius-lg);
   background: var(--admin-accent);
-  color: var(--editorial-paper);
+  color: var(--admin-on-accent);
   box-shadow: var(--shadow-md);
 }
 
@@ -1419,7 +1422,7 @@
 .admin-unsaved-bar .btn-secondary {
   background: rgba(255, 255, 255, 0.14);
   border-color: rgba(255, 255, 255, 0.35);
-  color: var(--editorial-paper);
+  color: var(--admin-on-accent);
 }
 
 .admin-unsaved-bar .btn-secondary:hover:not(:disabled) {

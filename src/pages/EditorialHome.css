@@ -1,14 +1,14 @@
 .eh-home {
   --eh-primary: var(--site-accent, var(--editorial-blue));
-  --eh-primary-hover: var(--editorial-blue-hover);
+  --eh-primary-hover: var(--site-accent-hover, var(--editorial-blue-hover));
   --eh-white: var(--site-background, var(--editorial-paper));
-  --eh-cool: var(--editorial-cool);
-  --eh-strip: var(--editorial-strip);
+  --eh-cool: var(--site-surface, var(--editorial-cool));
+  --eh-strip: var(--site-strip, var(--editorial-strip));
   --eh-ink: var(--site-ink, var(--editorial-ink));
-  --eh-muted: var(--editorial-muted);
-  --eh-line: var(--editorial-line);
-  --eh-green: var(--editorial-green);
-  --eh-on-dark: var(--editorial-paper);
+  --eh-muted: var(--site-muted, var(--editorial-muted));
+  --eh-line: var(--site-border, var(--editorial-line));
+  --eh-green: var(--site-secondary, var(--editorial-green));
+  --eh-on-dark: var(--site-on-accent, var(--editorial-paper));
   --eh-serif: var(--site-font, var(--font-editorial));
   --eh-sans: var(--editorial-sans);
   --eh-mono: var(--editorial-mono);
@@ -95,9 +95,9 @@
 .eh-masthead {
   color: var(--eh-on-dark);
   background:
-    radial-gradient(ellipse at 18% 68%, #ebf1f8eb, #ebf1f800 52%),
-    radial-gradient(ellipse at 85% 75%, #dce6f0d9, #dce6f000 48%),
-    linear-gradient(180deg, var(--site-hero-blue, var(--editorial-sky)) 0%, var(--site-hero-mid, #5f8aa8) 32%, #8fb1c8 68%, #dce5ee 100%);
+    radial-gradient(ellipse at 18% 68%, color-mix(in srgb, var(--site-hero-soft, #ebf1f8) 92%, transparent), transparent 52%),
+    radial-gradient(ellipse at 85% 75%, color-mix(in srgb, var(--site-hero-pale, #dce6f0) 85%, transparent), transparent 48%),
+    linear-gradient(180deg, var(--site-hero-blue, var(--editorial-sky)) 0%, var(--site-hero-mid, #5f8aa8) 32%, var(--site-hero-low, #8fb1c8) 68%, var(--site-hero-fade, #dce5ee) 100%);
   position: relative;
   overflow: clip;
 }
@@ -253,7 +253,7 @@
 .eh-hero-video { width: min(100% - 48px, 740px); position: relative; padding-block: 12px 24px; }
 
 .eh-practice-strip {
-  background: linear-gradient(180deg, #eef2f6 0%, var(--eh-strip) 100%);
+  background: linear-gradient(180deg, var(--site-strip-top, #eef2f6) 0%, var(--eh-strip) 100%);
   border-top: 1px solid rgba(255, 255, 255, .65);
   border-bottom: 1px solid var(--eh-line);
   padding-block: 28px;

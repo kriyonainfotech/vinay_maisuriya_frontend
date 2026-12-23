@@ -131,9 +131,14 @@ export const COPY_FIELDS = {
   },
   Appearance: {
     headerButtonUrl: ['Header button destination (blank uses the booking section)', ''],
-    accent: ['Accent color (hex)', ''], ink: ['Dark brand color (hex)', ''],
+    accent: ['Accent color (hex)', ''],
+    ink: ['Dark brand color (hex)', ''],
     background: ['Page background color (hex)', ''],
     heroBlue: ['Hero sky-blue base color (hex)', ''],
+    surface: ['Section tint color (hex)', ''],
+    muted: ['Secondary text color (hex)', ''],
+    border: ['Border color (hex)', ''],
+    secondary: ['Secondary highlight color (hex)', ''],
     font: ['Typography preset', '', 'font'],
   },
 };
@@ -179,23 +184,191 @@ export const FONT_OPTIONS = {
   system: 'System fonts',
 };
 
-function hexColor(value) {
-  return /^#[\da-f]{6}$/i.test(value?.trim()) ? value.trim() : '';
+export const DEFAULT_PALETTE = {
+  accent: '#1f4152',
+  heroBlue: '#4b7490',
+  secondary: '#2e5b4f',
+  ink: '#1d262d',
+  muted: '#52606b',
+  background: '#ffffff',
+  surface: '#f3f5f9',
+  border: '#d6dee6',
+};
+
+export const COLOR_PALETTE_KEYS = Object.keys(DEFAULT_PALETTE);
+
+export const COLOR_PALETTE_FIELDS = [
+  { key: 'accent', label: 'Primary / Accent', description: 'Buttons, announcement bar, footer & kickers' },
+  { key: 'heroBlue', label: 'Hero Gradient Base', description: 'Top sky tint behind your portrait' },
+  { key: 'secondary', label: 'Secondary Highlight', description: 'Review stars, badges & success accents' },
+  { key: 'ink', label: 'Heading & Body Text', description: 'Main titles and paragraph copy' },
+  { key: 'muted', label: 'Muted Text', description: 'Captions, labels & descriptions' },
+  { key: 'background', label: 'Page Background', description: 'Main canvas and card surfaces' },
+  { key: 'surface', label: 'Section Tint', description: 'Alternating bands & quote cards' },
+  { key: 'border', label: 'Borders & Dividers', description: 'Card outlines and hairlines' },
+];
+
+export const COLOR_PALETTE_PRESETS = [
+  {
+    id: 'default',
+    name: 'Default (Editorial Blue)',
+    description: 'Original calm blue & paper look',
+    colors: {},
+    swatches: ['#1f4152', '#4b7490', '#2e5b4f', '#f3f5f9', '#ffffff'],
+  },
+  {
+    id: 'sage-healing',
+    name: 'Sage Healing',
+    description: 'Botanical homeopathy greens',
+    colors: {
+      accent: '#234d42',
+      heroBlue: '#4d7c6f',
+      secondary: '#7a6338',
+      ink: '#1a2824',
+      muted: '#4f625c',
+      background: '#fdfdfb',
+      surface: '#f2f6f3',
+      border: '#d2ddd7',
+    },
+  },
+  {
+    id: 'warm-terracotta',
+    name: 'Warm Terracotta',
+    description: 'Earthy warmth & linen neutrals',
+    colors: {
+      accent: '#6d3a2c',
+      heroBlue: '#9d6856',
+      secondary: '#3c5e4c',
+      ink: '#2b1e1a',
+      muted: '#695750',
+      background: '#fffcf9',
+      surface: '#f7f0ea',
+      border: '#e2d4c8',
+    },
+  },
+  {
+    id: 'royal-indigo',
+    name: 'Royal Indigo',
+    description: 'Deep Vedic indigo & dusk blue',
+    colors: {
+      accent: '#2c335e',
+      heroBlue: '#566094',
+      secondary: '#8f6a2e',
+      ink: '#1b1f33',
+      muted: '#555b75',
+      background: '#ffffff',
+      surface: '#f3f4fa',
+      border: '#d6d9e8',
+    },
+  },
+  {
+    id: 'obsidian-gold',
+    name: 'Obsidian & Gold',
+    description: 'Executive slate with warm gold',
+    colors: {
+      accent: '#182133',
+      heroBlue: '#46546b',
+      secondary: '#b4822a',
+      ink: '#111827',
+      muted: '#4b5563',
+      background: '#ffffff',
+      surface: '#f4f4f6',
+      border: '#d8dce3',
+    },
+  },
+  {
+    id: 'plum-serenity',
+    name: 'Plum Serenity',
+    description: 'Meditative plum & soft mist',
+    colors: {
+      accent: '#4a2d4c',
+      heroBlue: '#7b587d',
+      secondary: '#386259',
+      ink: '#241a25',
+      muted: '#625363',
+      background: '#fdfcfd',
+      surface: '#f6f2f6',
+      border: '#ded4df',
+    },
+  },
+  {
+    id: 'ocean-teal',
+    name: 'Ocean Teal',
+    description: 'Crisp coastal teal & mist',
+    colors: {
+      accent: '#164e54',
+      heroBlue: '#3b8088',
+      secondary: '#9a6b2f',
+      ink: '#152527',
+      muted: '#4a6063',
+      background: '#ffffff',
+      surface: '#f0f6f6',
+      border: '#cfe0e1',
+    },
+  },
+];
+
+export function hexColor(value) {
+  return /^#[\da-f]{6}$/i.test(value?.trim()) ? value.trim().toLowerCase() : '';
+}
+
+function contrastOnColor(hex) {
+  const clean = hexColor(hex);
+  if (!clean) return '';
+  const r = parseInt(clean.slice(1, 3), 16) / 255;
+  const g = parseInt(clean.slice(3, 5), 16) / 255;
+  const b = parseInt(clean.slice(5, 7), 16) / 255;
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return luminance > 0.62 ? '#1d262d' : '#ffffff';
+}
+
+export function getActivePaletteId(copy) {
+  const normalized = Object.fromEntries(COLOR_PALETTE_KEYS.map((key) => [key, hexColor(copy?.[key])]));
+  const hasOverrides = Object.values(normalized).some(Boolean);
+  if (!hasOverrides) return 'default';
+  const match = COLOR_PALETTE_PRESETS.find(
+    (preset) => preset.id !== 'default' && COLOR_PALETTE_KEYS.every((key) => normalized[key] === hexColor(preset.colors[key]))
+  );
+  return match ? match.id : 'custom';
+}
+
+export function hasCustomColors(copy) {
+  return COLOR_PALETTE_KEYS.some((key) => Boolean(hexColor(copy?.[key])));
 }
 
 export function getSiteTheme(settings) {
   const copy = getSiteCopy(settings);
+  const accent = hexColor(copy.accent);
+  const ink = hexColor(copy.ink);
+  const background = hexColor(copy.background);
+  const heroBlue = hexColor(copy.heroBlue);
+  const surface = hexColor(copy.surface);
+  const muted = hexColor(copy.muted);
+  const border = hexColor(copy.border);
+  const secondary = hexColor(copy.secondary);
   const fonts = {
     sans: "'Plus Jakarta Sans', sans-serif",
     serif: "'Cormorant Garamond', Georgia, serif",
     system: 'system-ui, sans-serif',
   };
   return Object.fromEntries(Object.entries({
-    '--site-accent': hexColor(copy.accent),
-    '--site-ink': hexColor(copy.ink),
-    '--site-background': hexColor(copy.background),
-    '--site-hero-blue': hexColor(copy.heroBlue),
-    '--site-hero-mid': hexColor(copy.heroBlue) ? 'color-mix(in srgb, var(--site-hero-blue) 76%, #a7c6db)' : '',
+    '--site-accent': accent,
+    '--site-accent-hover': accent ? `color-mix(in srgb, ${accent} 80%, #000000)` : '',
+    '--site-on-accent': accent ? contrastOnColor(accent) : '',
+    '--site-ink': ink,
+    '--site-background': background,
+    '--site-surface': surface,
+    '--site-strip': surface ? `color-mix(in srgb, ${surface} 93%, ${ink || '#1d262d'})` : '',
+    '--site-strip-top': surface ? `color-mix(in srgb, ${surface} 62%, ${background || '#ffffff'})` : '',
+    '--site-muted': muted,
+    '--site-border': border,
+    '--site-secondary': secondary,
+    '--site-hero-blue': heroBlue,
+    '--site-hero-mid': heroBlue ? `color-mix(in srgb, ${heroBlue} 78%, #ffffff)` : '',
+    '--site-hero-low': heroBlue ? `color-mix(in srgb, ${heroBlue} 52%, #e8eef4)` : '',
+    '--site-hero-fade': heroBlue ? `color-mix(in srgb, ${heroBlue} 22%, ${surface || '#edf1f6'})` : '',
+    '--site-hero-soft': heroBlue ? `color-mix(in srgb, ${heroBlue} 10%, #ffffff)` : '',
+    '--site-hero-pale': heroBlue ? `color-mix(in srgb, ${heroBlue} 16%, #eef2f6)` : '',
     '--site-font': fonts[copy.font],
   }).filter(([, value]) => value));
 }
